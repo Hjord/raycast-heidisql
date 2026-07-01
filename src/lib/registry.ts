@@ -59,7 +59,82 @@ function extractSession(
   };
 }
 
+// Flip to true for store-screenshot runs; reverts to reading the real registry when false.
+const MOCK_MODE = false;
+
+const MOCK_SESSIONS: HeidiSession[] = [
+  {
+    name: "localhost",
+    registryPath: "localhost",
+    host: "127.0.0.1",
+    port: "3306",
+    user: "root",
+    netType: 0,
+  },
+  {
+    name: "prod-api",
+    folder: "Production",
+    registryPath: "Production\\prod-api",
+    host: "api-db.example.com",
+    port: "3306",
+    user: "api_reader",
+    netType: 0,
+  },
+  {
+    name: "prod-analytics",
+    folder: "Production",
+    registryPath: "Production\\prod-analytics",
+    host: "analytics.example.com",
+    port: "5432",
+    user: "analytics",
+    netType: 6,
+  },
+  {
+    name: "prod-reporting",
+    folder: "Production",
+    registryPath: "Production\\prod-reporting",
+    host: "reports.example.com",
+    port: "1433",
+    user: "report_svc",
+    netType: 3,
+  },
+  {
+    name: "staging-api",
+    folder: "Staging",
+    registryPath: "Staging\\staging-api",
+    host: "staging-db.example.com",
+    port: "3306",
+    user: "developer",
+    netType: 0,
+  },
+  {
+    name: "staging-analytics",
+    folder: "Staging",
+    registryPath: "Staging\\staging-analytics",
+    host: "staging-analytics.example.com",
+    port: "5432",
+    user: "developer",
+    netType: 6,
+  },
+  {
+    name: "sandbox.sqlite",
+    registryPath: "sandbox.sqlite",
+    host: "C:\\data\\sandbox.sqlite",
+    port: "",
+    user: "",
+    netType: 7,
+  },
+];
+
 export function readAllSessions(): HeidiSession[] {
+  if (MOCK_MODE) {
+    return [...MOCK_SESSIONS].sort((a, b) => {
+      const folderCmp = (a.folder ?? "").localeCompare(b.folder ?? "");
+      if (folderCmp !== 0) return folderCmp;
+      return a.name.localeCompare(b.name);
+    });
+  }
+
   const output = execSync(`chcp 65001 >nul && reg query "${SERVERS_KEY}" /s`, {
     encoding: "utf-8",
     maxBuffer: 1024 * 1024,

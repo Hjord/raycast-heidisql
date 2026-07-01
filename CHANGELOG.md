@@ -1,6 +1,6 @@
 # Changelog
 
-## [Initial Release] - {PR_MERGE_DATE}
+## [Initial Release] - 2026-07-01
 
 - Search and filter HeidiSQL database connections by name, host, user, or database type
 - Open sessions directly in HeidiSQL

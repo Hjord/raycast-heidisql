@@ -50,7 +50,7 @@ function SessionListItem({
             <Action.CopyToClipboard
               title="Copy Password"
               content={decryptPassword(session.password)}
-              shortcut={{ modifiers: ["cmd"], key: "p" }}
+              shortcut={{ modifiers: ["cmd", "shift"], key: "p" }}
             />
           )}
           {session.host && (

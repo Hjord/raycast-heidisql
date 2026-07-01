@@ -2,6 +2,8 @@
 
 Search and open your HeidiSQL saved database connections directly from Raycast.
 
+![Search HeidiSQL connections](media/heidisql-1.png)
+
 ## Features
 
 - **Search & filter** connections by name, host, user, or database type
@@ -41,6 +43,10 @@ Other scripts:
 - `npm run build` — build the extension
 - `npm run lint` — run ESLint + Prettier
 - `npm run fix-lint` — auto-fix lint issues
+
+### Mock mode (for store screenshots)
+
+`src/lib/registry.ts` has a `MOCK_MODE` constant. Flipping it to `true` makes the extension return a curated list of fake sessions (two folders, mixed DB types, generic hostnames) instead of reading the real Windows registry. This exists so the Raycast store screenshots can show realistic data without exposing any developer's actual hosts, usernames, or session names. Must be `false` for any committed/released build — the constant is the only thing gating it.
 
 ## License
 
